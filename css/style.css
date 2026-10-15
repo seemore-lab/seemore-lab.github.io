@@ -205,8 +205,9 @@ em { font-style: italic; }
 
   /* rangée solo : texte à gauche, film à droite */
   .work--aside { display: grid; grid-template-columns: minmax(220px, 1fr) 3fr; gap: var(--gap); align-items: end; width: 100%; }
-  /* rangée solo en 9:16 : le film reste étroit */
-  .work--aside[style*=".5625"] { grid-template-columns: 1fr minmax(240px, 400px); }
+  /* rangée solo en 9:16 : grand film à gauche, texte à droite */
+  .work--aside[style*=".5625"] { grid-template-columns: minmax(320px, 34vw) 1fr; align-items: end; }
+  .work--aside[style*=".5625"] .work__meta { padding: 0 0 6px; max-width: 42ch; }
   .work--aside .work__meta { padding: 0 0 6px; }
 
   /* décalage éditorial */
