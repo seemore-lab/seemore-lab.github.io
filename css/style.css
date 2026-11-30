@@ -270,8 +270,10 @@ em { font-style: italic; }
 
 /* ---------- Contact ---------- */
 .contact { text-align: center; border-top: 1px solid var(--line); padding-bottom: 120px; }
-.contact__mark { width: 74px; height: 26px; margin: 0 auto 36px; color: var(--ink); animation: blink 9s infinite; transform-origin: center; }
-@keyframes blink { 0%, 94%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.08); } }
+.contact__mark { width: 74px; height: 26px; margin: 0 auto 36px; color: var(--ink); transform-origin: center; }
+.contact__mark.is-blinking { animation: blink 4s .6s infinite; }
+/* Fermeture nette, réouverture un peu plus lente, puis l'œil reste ouvert jusqu'au clignement suivant */
+@keyframes blink { 0%, 1% { transform: scaleY(1); } 5% { transform: scaleY(.08); } 13%, 100% { transform: scaleY(1); } }
 .contact__title { font: italic 400 clamp(2.8rem, 11vw, 7rem)/1 var(--serif); margin-bottom: 36px; }
 .contact__mail {
   display: inline-block; font: 400 clamp(1.1rem, 4.4vw, 1.7rem)/1.3 var(--serif);
@@ -320,7 +322,8 @@ em { font-style: italic; }
   background: rgba(236,230,218,.92); color: var(--bg);
   transform: scale(0); transition: transform .5s var(--ease);
 }
-.cursor svg { width: 30px; height: 11px; }
+.cursor svg { width: 30px; height: 11px; transform-origin: center; }
+.cursor.is-on svg { animation: blink 4s .35s infinite; }
 .cursor span { font-size: 9px; letter-spacing: .3em; text-transform: uppercase; font-weight: 500; margin-right: -.3em; }
 .cursor.is-on { transform: scale(1); }
 @media (hover: hover) and (pointer: fine) {

@@ -51,6 +51,15 @@
   }, { rootMargin: "0px 0px -8% 0px" });
   document.querySelectorAll(".reveal").forEach((el) => revealIO.observe(el));
 
+  /* ---- Logo du bas : cligne de l'œil dès qu'on arrive dessus, puis toutes les 4 s ---- */
+  const mark = document.querySelector(".contact__mark");
+  if (mark && !reduced) {
+    new IntersectionObserver(
+      (entries) => entries.forEach((e) => mark.classList.toggle("is-blinking", e.isIntersecting)),
+      { threshold: 0.6 }
+    ).observe(mark);
+  }
+
   /* ---- Aperçus : chargés à l'approche, lus seulement à l'écran ---- */
   const previews = [...document.querySelectorAll(".work__media video")];
   const loadIO = new IntersectionObserver((entries) => {
